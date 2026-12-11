@@ -3,6 +3,16 @@
 
     let { value, onChange } = $props();
 
+
+    const LEVEL_IMAGES = import.meta.glob('./assets/levels/*.png', {
+        eager: true,
+        import: 'default'
+    })
+
+    function NumToImage(i: number): string {
+        return LEVEL_IMAGES[`./assets/levels/${i}.png`] as string;
+    }
+
     function increase() {
         if (value === null) return;
 
@@ -24,5 +34,7 @@
 
 <button
   class="flex size-[25px] items-center justify-center" onclick={increase}>
-    -
+    {#if value !== null}
+        <img src={NumToImage(value)} alt={value.toString()} />
+    {/if}
 </button>
