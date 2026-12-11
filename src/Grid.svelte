@@ -13,14 +13,27 @@
 
 <div class="overflow-auto">
     <div class="w-max">
-        {#each characters as _, row}
-            <div class="flex">
-            {#each characters as _, col}
-                <Cell
-                value={grid[row][col]}
-                onChange={(newValue: CellState) => updateCell(row, col, newValue)}
-                />
+        <div class="flex">
+            <div class="size-[25px] shrink-0"></div>
+            {#each characters as character}
+                <div class="size-[25px] shrink-0">
+                    <img src={character.icon} alt={character.name} />
+                </div>
             {/each}
+        </div>
+
+        {#each characters as rowCharacter, row}
+            <div class="flex">
+                <div class="size-[25px] shrink-0">
+                    <img src={rowCharacter.icon} alt={rowCharacter.name} />
+                </div>
+
+                {#each characters as _, col}
+                    <Cell
+                    value={grid[row][col]}
+                    onChange={(newValue: CellState) => updateCell(row, col, newValue)}
+                    />
+                {/each}
             </div>
         {/each}
     </div>
