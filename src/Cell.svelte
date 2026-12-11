@@ -10,7 +10,8 @@
     })
 
     function NumToImage(i: number): string {
-        return LEVEL_IMAGES[`./assets/levels/${i}.png`] as string;
+        const file = i > 0 ? `+${i}.png` : `${i}.png`;
+        return LEVEL_IMAGES[`./assets/levels/${file}`] as string;
     }
 
     function increase() {
