@@ -1,5 +1,6 @@
 <script lang="ts">
     import { MATCHUP_MIN, MATCHUP_MAX } from './lib/matchup';
+    import type { CellState } from './lib/matchup';
 
     let { value, onChange } = $props();
 
@@ -9,8 +10,16 @@
         import: 'default'
     })
 
-    function NumToImage(i: number): string {
-        const file = i > 0 ? `+${i}.png` : `${i}.png`;
+    function NumToImage(i: CellState): string {
+        let file = "";
+        
+        if (i === null) {
+            file = `M.png`;
+        }
+        else {
+            file = i > 0 ? `+${i}.png` : `${i}.png`;
+        }
+
         return LEVEL_IMAGES[`./assets/levels/${file}`] as string;
     }
 
@@ -35,7 +44,5 @@
 
 <button
   class="flex size-[25px] items-center justify-center" onclick={increase}>
-    {#if value !== null}
-        <img src={NumToImage(value)} alt={value.toString()} />
-    {/if}
+    <img src={NumToImage(value)} alt={value === null ? "Mirror" : value.toString()} />
 </button>
