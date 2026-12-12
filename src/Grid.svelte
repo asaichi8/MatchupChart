@@ -19,10 +19,14 @@
   let grid = $state(createGrid(shouldNullDittos));
 
   function updateCell(row: number, col: number, newValue: CellState) {
+    if (newValue === null) {
+        return;
+    }
+    
     grid[row][col] = newValue;
 
     if (shouldMirror) {
-      grid[col][row] = newValue;
+      grid[col][row] = newValue * -1;
     }
   }
 </script>
