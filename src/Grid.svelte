@@ -54,12 +54,22 @@
       grid[col][row] = newValue * -1;
     }
   }
+
+  function resetGrid() {
+    grid = createGrid(shouldNullDittos);
+  }
 </script>
 
 <div class="overflow-auto">
     <div class="w-max">
         <div class="flex">
-            <div class="size-[25px] shrink-0"></div>
+            <button 
+                class="size-[25px] shrink-0"
+                onclick={resetGrid}
+                title="Reset grid"
+            >
+                ↺
+            </button>
             {#each characters as character}
                 <div class="size-[25px] shrink-0">
                     <img src={character.icon} alt={character.name} />
