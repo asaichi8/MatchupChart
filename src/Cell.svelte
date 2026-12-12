@@ -43,6 +43,9 @@
 </script>
 
 <button
-  class="flex size-[25px] items-center justify-center" onclick={increase}>
+  class="flex size-[25px] items-center justify-center"
+  onclick={increase}
+  oncontextmenu={(e) => { e.preventDefault(); decrease(); }}
+>
     <img src={NumToImage(value)} alt={value === null ? "Mirror" : value.toString()} />
 </button>
