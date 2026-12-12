@@ -7,5 +7,5 @@
 <div class="flex flex-col gap-2">
   <h1 class="font-bold">Matchup chart</h1>
 
-  <Grid characters={SSBM_CHARACTERS} nullDittos={true} />
+  <Grid characters={SSBM_CHARACTERS} shouldNullDittos={true} shouldMirror={true} />
 </div>

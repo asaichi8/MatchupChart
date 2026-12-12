@@ -2,7 +2,7 @@
   import type { Character, CellState } from './lib/matchup';
   import Cell from './Cell.svelte';
 
-  let { characters, shouldNullDittos }: { characters: Character[]; shouldNullDittos: boolean } = $props();
+  let { characters, shouldNullDittos, shouldMirror }: { characters: Character[]; shouldNullDittos: boolean; shouldMirror: boolean } = $props();
 
   function createGrid(shouldNullDittos: boolean): CellState[][] {
     let grid = Array.from({ length: characters.length }, () => Array<CellState>(characters.length).fill(0));
@@ -20,6 +20,10 @@
 
   function updateCell(row: number, col: number, newValue: CellState) {
     grid[row][col] = newValue;
+
+    if (shouldMirror) {
+      grid[col][row] = newValue;
+    }
   }
 </script>
 
