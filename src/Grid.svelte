@@ -1,14 +1,24 @@
 <script lang="ts">
-  import type { Character, CellState } from './lib/matchup';
-  import Cell from './Cell.svelte';
+  import type { Character, CellState } from "./lib/matchup";
+  import Cell from "./Cell.svelte";
 
-  let { characters, shouldNullDittos, shouldMirror }: { characters: Character[]; shouldNullDittos: boolean; shouldMirror: boolean } = $props();
+  let {
+    characters,
+    shouldNullDittos,
+    shouldMirror,
+  }: {
+    characters: Character[];
+    shouldNullDittos: boolean;
+    shouldMirror: boolean;
+  } = $props();
 
-  const STORED_GRID_KEY = 'matchup-grid';
+  const STORED_GRID_KEY = "matchup-grid";
 
   function createGrid(shouldNullDittos: boolean): CellState[][] {
-    let grid = Array.from({ length: characters.length }, () => Array<CellState>(characters.length).fill(0));
-    
+    let grid = Array.from({ length: characters.length }, () =>
+      Array<CellState>(characters.length).fill(0),
+    );
+
     if (shouldNullDittos) {
       for (let i = 0; i < characters.length; i++) {
         grid[i][i] = null;
@@ -24,15 +34,17 @@
     if (storedGrid) {
       try {
         const parsedGrid = JSON.parse(storedGrid);
-        if (Array.isArray(parsedGrid) && parsedGrid.length === characters.length) {
+        if (
+          Array.isArray(parsedGrid) &&
+          parsedGrid.length === characters.length
+        ) {
           return parsedGrid;
         }
-      }
-      catch (e) {
-        console.error('Failed to parse stored grid:', e);
+      } catch (e) {
+        console.error("Failed to parse stored grid:", e);
       }
     }
-    
+
     return createGrid(shouldNullDittos);
   }
 
@@ -45,9 +57,9 @@
 
   function updateCell(row: number, col: number, newValue: CellState) {
     if (newValue === null) {
-        return;
+      return;
     }
-    
+
     grid[row][col] = newValue;
 
     if (shouldMirror) {
@@ -61,36 +73,44 @@
 </script>
 
 <div class="overflow-auto">
-    <div class="w-max">
-        <div class="flex">
-            <button 
-                class="size-[25px] shrink-0"
-                onclick={resetGrid}
-                title="Reset grid"
-            >
-                ↺
-            </button>
-            {#each characters as character}
-                <div class="size-[25px] shrink-0">
-                    <img src={character.icon} alt={character.name} />
-                </div>
-            {/each}
+  <div class="w-max">
+    <div class="flex">
+      <button
+        class="size-[25px] shrink-0"
+        onclick={resetGrid}
+        title="Reset grid"
+      >
+        ↺
+      </button>
+      {#each characters as character}
+        <div class="size-[25px] shrink-0">
+          <img
+            src={character.icon}
+            alt={character.name}
+            title={character.name}
+          />
+        </div>
+      {/each}
+    </div>
+
+    {#each characters as rowCharacter, row}
+      <div class="flex">
+        <div class="size-[25px] shrink-0">
+          <img
+            src={rowCharacter.icon}
+            alt={rowCharacter.name}
+            title={rowCharacter.name}
+          />
         </div>
 
-        {#each characters as rowCharacter, row}
-            <div class="flex">
-                <div class="size-[25px] shrink-0">
-                    <img src={rowCharacter.icon} alt={rowCharacter.name} />
-                </div>
-
-                {#each characters as colCharacter, col}
-                    <Cell
-                    value={grid[row][col]}
-                    onChange={(newValue: CellState) => updateCell(row, col, newValue)}
-                    title={`${rowCharacter.name} vs ${colCharacter.name}`}
-                    />
-                {/each}
-            </div>
+        {#each characters as colCharacter, col}
+          <Cell
+            value={grid[row][col]}
+            onChange={(newValue: CellState) => updateCell(row, col, newValue)}
+            title={`${rowCharacter.name} vs ${colCharacter.name}`}
+          />
         {/each}
-    </div>
+      </div>
+    {/each}
+  </div>
 </div>

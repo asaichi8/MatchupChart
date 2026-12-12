@@ -4,6 +4,6 @@ export const MATCHUP_MAX = 3;
 export type CellState = number | null;
 
 export interface Character {
-    name: string;
-    icon: string;
+  name: string;
+  icon: string;
 }
