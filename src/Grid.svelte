@@ -4,6 +4,8 @@
 
   let { characters, shouldNullDittos, shouldMirror }: { characters: Character[]; shouldNullDittos: boolean; shouldMirror: boolean } = $props();
 
+  const STORED_GRID_KEY = 'matchup-grid';
+
   function createGrid(shouldNullDittos: boolean): CellState[][] {
     let grid = Array.from({ length: characters.length }, () => Array<CellState>(characters.length).fill(0));
     
@@ -16,7 +18,30 @@
     return grid;
   }
 
-  let grid = $state(createGrid(shouldNullDittos));
+  function loadGridFromLocalStorage(): CellState[][] {
+    const storedGrid = localStorage.getItem(STORED_GRID_KEY);
+
+    if (storedGrid) {
+      try {
+        const parsedGrid = JSON.parse(storedGrid);
+        if (Array.isArray(parsedGrid) && parsedGrid.length === characters.length) {
+          return parsedGrid;
+        }
+      }
+      catch (e) {
+        console.error('Failed to parse stored grid:', e);
+      }
+    }
+    
+    return createGrid(shouldNullDittos);
+  }
+
+  let grid = $state(loadGridFromLocalStorage());
+
+  // save grid to localStorage on change
+  $effect(() => {
+    localStorage.setItem(STORED_GRID_KEY, JSON.stringify(grid));
+  });
 
   function updateCell(row: number, col: number, newValue: CellState) {
     if (newValue === null) {
