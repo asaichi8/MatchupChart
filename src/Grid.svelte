@@ -2,12 +2,12 @@
   import type { Character, CellState } from './lib/matchup';
   import Cell from './Cell.svelte';
 
-  let { characters, nullDittos }: { characters: Character[]; nullDittos: boolean } = $props();
+  let { characters, shouldNullDittos }: { characters: Character[]; shouldNullDittos: boolean } = $props();
 
-  function createGrid(nullDittos: boolean): CellState[][] {
+  function createGrid(shouldNullDittos: boolean): CellState[][] {
     let grid = Array.from({ length: characters.length }, () => Array<CellState>(characters.length).fill(0));
     
-    if (nullDittos) {
+    if (shouldNullDittos) {
       for (let i = 0; i < characters.length; i++) {
         grid[i][i] = null;
       }
@@ -16,7 +16,7 @@
     return grid;
   }
 
-  let grid = $state(createGrid(nullDittos));
+  let grid = $state(createGrid(shouldNullDittos));
 
   function updateCell(row: number, col: number, newValue: CellState) {
     grid[row][col] = newValue;
