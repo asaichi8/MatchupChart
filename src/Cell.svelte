@@ -40,12 +40,17 @@
         else
             onChange(value - 1);
     }
+
+    function reset() {
+        onChange(0);
+    }
 </script>
 
 <button
   class="flex size-[25px] items-center justify-center"
   onclick={increase}
   oncontextmenu={(e) => { e.preventDefault(); decrease(); }}
+  onauxclick={(e) => { if (e.button == 1)  reset(); }}
 >
     <img src={NumToImage(value)} alt={value === null ? "Mirror" : value.toString()} />
 </button>
