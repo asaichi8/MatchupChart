@@ -48,10 +48,11 @@
                     <img src={rowCharacter.icon} alt={rowCharacter.name} />
                 </div>
 
-                {#each characters as _, col}
+                {#each characters as colCharacter, col}
                     <Cell
                     value={grid[row][col]}
                     onChange={(newValue: CellState) => updateCell(row, col, newValue)}
+                    title={`${rowCharacter.name} vs ${colCharacter.name}`}
                     />
                 {/each}
             </div>

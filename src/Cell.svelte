@@ -2,7 +2,7 @@
     import { MATCHUP_MIN, MATCHUP_MAX } from './lib/matchup';
     import type { CellState } from './lib/matchup';
 
-    let { value, onChange } = $props();
+    let { value, onChange, title } = $props();
 
 
     const LEVEL_IMAGES = import.meta.glob('./assets/levels/*.png', {
@@ -51,6 +51,7 @@
   onclick={increase}
   oncontextmenu={(e) => { e.preventDefault(); decrease(); }}
   onauxclick={(e) => { if (e.button == 1)  reset(); }}
+  title={title}
 >
     <img src={NumToImage(value)} alt={value === null ? "Mirror" : value.toString()} />
 </button>
