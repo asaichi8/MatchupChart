@@ -98,6 +98,7 @@
       }
     } catch(e) {
       // TODO: popup?
+      console.error("Failed to load grid from URL:", e);
     }
   }
 </script>
