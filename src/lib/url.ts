@@ -14,15 +14,58 @@ function urlSafeToBase64(urlSafe: string): string {
   return base64;
 }
 
+// compress each matchup into 1 byte each, then convert to base64 to reduce size, then convert to base64url
+// first byte stored is the size of the grid
+// 1 byte per matchup - maybe we can compress even further to 3 bits per matchup?
 export function encodeMatchupGrid(grid: CellState[][]): string {
-  const base64 = btoa(JSON.stringify(grid));
+  // we're only using one byte to store the length, so if we ever have a grid greater than the size of a byte we're in trouble
+  if (grid.length > 255) {
+    console.error(
+      "Couldn't encode grid correctly - grid.length was greater than 255!",
+    );
+    return "ERROR";
+  }
+
+  // set length of grid to the first byte, so we can retrieve it when decoding
+  const bytes: number[] = [grid.length];
+
+  for (const row of grid) {
+    for (const cell of row) {
+      cell === null ? bytes.push(0) : bytes.push(cell + 4); // WARNING!! + 4 because it's currently -3 to 3, but that could change in the future
+    }
+  }
+
+  let binaryString = "";
+  for (const byte of bytes) {
+    binaryString += String.fromCharCode(byte);
+  }
+
+  const base64 = btoa(binaryString);
 
   return base64ToUrlSafe(base64);
 }
 
+// decodes an encoded (base64url) matchup grid, given that the first byte is the size of the grid
 export function decodeMatchupGrid(encoded: string): CellState[][] {
-  const base64 = urlSafeToBase64(encoded);
-  const json = atob(base64);
+  const base64 = urlSafeToBase64(encoded); // base64url -> base64
+  const binaryString = atob(base64); // base64 -> byte string
 
-  return JSON.parse(json);
+  const size = binaryString.charCodeAt(0);
+
+  const grid: CellState[][] = Array.from({ length: size }, () =>
+    Array<CellState>(size).fill(null),
+  );
+
+  let i = 1; // skip over first byte, it contains the size
+
+  for (let row = 0; row < size; ++row) {
+    for (let col = 0; col < size; ++col) {
+      const encodedCell = binaryString.charCodeAt(i);
+      grid[row][col] = encodedCell === 0 ? null : encodedCell - 4; // decode cell
+
+      i++;
+    }
+  }
+
+  return grid;
 }
