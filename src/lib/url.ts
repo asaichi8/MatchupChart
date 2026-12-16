@@ -69,10 +69,18 @@ export function encodeMatchupGrid(grid: CellState[][]): string {
 export function decodeMatchupGrid(encoded: string): CellState[][] {
   const binaryString = decompressFromEncodedURIComponent(encoded);
   if (!binaryString) {
-    throw new Error("Couldn't decode grid correctly!");
+    throw new Error("Invalid URI component!");
   }
 
   const size = binaryString.charCodeAt(0);
+
+  if (size === 0) {
+    throw new Error("Size was 0!");
+  }
+
+  if (binaryString.length !== 1 + size * size) {
+    throw new Error("Size was not as expected!");
+  }
 
   const grid: CellState[][] = Array.from({ length: size }, () =>
     Array<CellState>(size).fill(null),
