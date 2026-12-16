@@ -26,7 +26,7 @@ function encodeCell(cell: CellState): number {
     return 0;
   }
 
-  return cell + 4; // WARNING!! + 4 because it's currently -3 to 3, but that could change in the future
+  return cell + 128; // encoding starts at the middle of the byte to accomodate for higher matchup weightings
 }
 
 function decodeCell(encodedCell: number): CellState {
@@ -34,7 +34,7 @@ function decodeCell(encodedCell: number): CellState {
     return null;
   }
 
-  return encodedCell - 4;
+  return encodedCell - 128;
 }
 
 // compress each matchup into 1 byte each, then compress using lz-string to reduce size
