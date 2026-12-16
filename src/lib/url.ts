@@ -43,10 +43,9 @@ function decodeCell(encodedCell: number): CellState {
 export function encodeMatchupGrid(grid: CellState[][]): string {
   // we're only using one byte to store the length, so if we ever have a grid greater than the size of a byte we're in trouble
   if (grid.length > 255) {
-    console.error(
+    throw new Error(
       "Couldn't encode grid correctly - grid.length was greater than 255!",
     );
-    return "ERROR";
   }
 
   // set length of grid to the first byte, so we can retrieve it when decoding

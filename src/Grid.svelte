@@ -54,7 +54,11 @@
       return;
     }
 
-    window.location.hash = encodeMatchupGrid(grid);
+    try {
+      window.location.hash = encodeMatchupGrid(grid);
+    } catch (e) {
+      console.error("Failed to save grid to URL:", e);
+    }
   }
 
   function loadGridFromUrl(encodedGrid: string) {
