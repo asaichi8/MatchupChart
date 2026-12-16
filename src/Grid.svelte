@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import Cell from "./Cell.svelte";
   import type { Character, CellState } from "./lib/matchup";
+  import { createGrid } from "./lib/grid";
   import { encodeMatchupGrid, decodeMatchupGrid } from "./lib/url";
 
   let {
@@ -14,27 +15,7 @@
     shouldMirror: boolean;
   } = $props();
 
-  let grid = $state(createGrid(shouldNullDittos));
-
-  function createGrid(shouldNullDittos: boolean): CellState[][] {
-    let grid = Array.from({ length: characters.length }, () =>
-      Array<CellState>(characters.length).fill(0),
-    );
-
-    if (shouldNullDittos) {
-      for (let i = 0; i < characters.length; i++) {
-        grid[i][i] = null;
-      }
-    }
-
-    return grid;
-  }
-
-  function isDefaultGrid(): boolean {
-    return (
-      JSON.stringify(grid) === JSON.stringify(createGrid(shouldNullDittos))
-    );
-  }
+  let grid = $state(createGrid(characters.length, shouldNullDittos));
 
   function updateCell(row: number, col: number, newValue: CellState) {
     if (newValue === null) {
@@ -48,8 +29,15 @@
     }
   }
 
+  function isDefaultGrid(): boolean {
+    return (
+      JSON.stringify(grid) ===
+      JSON.stringify(createGrid(characters.length, shouldNullDittos))
+    );
+  }
+
   function resetGrid() {
-    grid = createGrid(shouldNullDittos);
+    grid = createGrid(characters.length, shouldNullDittos);
   }
 
   function loadGridFromHash() {
