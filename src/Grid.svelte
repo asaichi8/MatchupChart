@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Character, CellState } from "./lib/matchup";
   import Cell from "./Cell.svelte";
+  import { encodeMatchupGrid, decodeMatchupGrid } from "./lib/url";
 
   let {
     characters,
@@ -69,6 +70,32 @@
 
   function resetGrid() {
     grid = createGrid(shouldNullDittos);
+  }
+
+  function saveGridToUrl() {
+    window.location.hash = encodeMatchupGrid(grid);
+  }
+
+  function loadGridFromUrl() {
+    const encodedGrid = window.location.hash.slice(1);
+
+    if (!encodedGrid)
+    {
+      return;
+    }
+
+    try {
+      const decodedGrid = decodeMatchupGrid(encodedGrid);
+
+      if (
+        Array.isArray(decodedGrid) &&
+        decodedGrid.length === characters.length
+      ) {
+        grid = decodedGrid;
+      }
+    } catch(e) {
+      // TODO: popup?
+    }
   }
 </script>
 
