@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Character, CellState } from "./lib/matchup";
-  import Cell from "./Cell.svelte";
-  import { encodeMatchupGrid, decodeMatchupGrid } from "./lib/url";
   import { onMount } from "svelte";
+  import Cell from "./Cell.svelte";
+  import type { Character, CellState } from "./lib/matchup";
+  import { encodeMatchupGrid, decodeMatchupGrid } from "./lib/url";
 
   let {
     characters,
@@ -14,7 +14,7 @@
     shouldMirror: boolean;
   } = $props();
 
-  //const STORED_GRID_KEY = "matchup-grid";
+  let grid = $state(createGrid(shouldNullDittos));
 
   function createGrid(shouldNullDittos: boolean): CellState[][] {
     let grid = Array.from({ length: characters.length }, () =>
@@ -36,48 +36,6 @@
     );
   }
 
-  /*function loadGridFromLocalStorage(): CellState[][] {
-    const storedGrid = localStorage.getItem(STORED_GRID_KEY);
-
-    if (storedGrid) {
-      try {
-        const parsedGrid = JSON.parse(storedGrid);
-        if (
-          Array.isArray(parsedGrid) &&
-          parsedGrid.length === characters.length
-        ) {
-          return parsedGrid;
-        }
-      } catch (e) {
-        console.error("Failed to parse stored grid:", e);
-      }
-    }
-
-    return createGrid(shouldNullDittos);
-  }*/
-
-  //let grid = $state(loadGridFromLocalStorage());
-  let grid = $state(createGrid(shouldNullDittos));
-
-  $effect(() => {
-    saveGridToUrl();
-    //localStorage.setItem(STORED_GRID_KEY, JSON.stringify(grid)); // save grid to localStorage on change
-  });
-
-  onMount(() => {
-    // https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event
-    loadGridFromHash();
-    window.addEventListener("hashchange", loadGridFromHash);
-  });
-
-  function loadGridFromHash() {
-    const encodedGrid = window.location.hash.slice(1);
-
-    if (encodedGrid) {
-      loadGridFromUrl(encodedGrid);
-    }
-  }
-
   function updateCell(row: number, col: number, newValue: CellState) {
     if (newValue === null) {
       return;
@@ -92,6 +50,14 @@
 
   function resetGrid() {
     grid = createGrid(shouldNullDittos);
+  }
+
+  function loadGridFromHash() {
+    const encodedGrid = window.location.hash.slice(1);
+
+    if (encodedGrid) {
+      loadGridFromUrl(encodedGrid);
+    }
   }
 
   function saveGridToUrl() {
@@ -118,6 +84,16 @@
       console.error("Failed to load grid from URL:", e);
     }
   }
+
+  $effect(() => {
+    saveGridToUrl();
+  });
+
+  onMount(() => {
+    // https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event
+    loadGridFromHash();
+    window.addEventListener("hashchange", loadGridFromHash);
+  });
 </script>
 
 <div class="overflow-auto">
