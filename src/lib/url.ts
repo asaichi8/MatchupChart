@@ -1,5 +1,6 @@
 import type { CellState } from "./matchup";
 
+// https://stackoverflow.com/a/7139207
 function base64ToUrlSafe(base64: string): string {
   return base64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
@@ -7,11 +8,28 @@ function base64ToUrlSafe(base64: string): string {
 function urlSafeToBase64(urlSafe: string): string {
   let base64 = urlSafe.replace(/-/g, "+").replace(/_/g, "/");
 
+  // re-add trailing ='s
   while (base64.length % 4 !== 0) {
     base64 += "=";
   }
 
   return base64;
+}
+
+function encodeCell(cell: CellState): number {
+  if (cell === null) {
+    return 0;
+  }
+
+  return cell + 4; // WARNING!! + 4 because it's currently -3 to 3, but that could change in the future
+}
+
+function decodeCell(encodedCell: number): CellState {
+  if (encodedCell === 0) {
+    return null;
+  }
+
+  return encodedCell - 4;
 }
 
 // compress each matchup into 1 byte each, then convert to base64 to reduce size, then convert to base64url
@@ -31,7 +49,7 @@ export function encodeMatchupGrid(grid: CellState[][]): string {
 
   for (const row of grid) {
     for (const cell of row) {
-      cell === null ? bytes.push(0) : bytes.push(cell + 4); // WARNING!! + 4 because it's currently -3 to 3, but that could change in the future
+      bytes.push(encodeCell(cell));
     }
   }
 
@@ -61,7 +79,7 @@ export function decodeMatchupGrid(encoded: string): CellState[][] {
   for (let row = 0; row < size; ++row) {
     for (let col = 0; col < size; ++col) {
       const encodedCell = binaryString.charCodeAt(i);
-      grid[row][col] = encodedCell === 0 ? null : encodedCell - 4; // decode cell
+      grid[row][col] = decodeCell(encodedCell);
 
       i++;
     }
