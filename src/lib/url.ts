@@ -1,5 +1,10 @@
+import {
+  compressToEncodedURIComponent,
+  decompressFromEncodedURIComponent,
+} from "lz-string";
 import type { CellState } from "./matchup";
 
+/*
 // https://stackoverflow.com/a/7139207
 function base64ToUrlSafe(base64: string): string {
   return base64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -14,7 +19,7 @@ function urlSafeToBase64(urlSafe: string): string {
   }
 
   return base64;
-}
+}*/
 
 function encodeCell(cell: CellState): number {
   if (cell === null) {
@@ -32,7 +37,7 @@ function decodeCell(encodedCell: number): CellState {
   return encodedCell - 4;
 }
 
-// compress each matchup into 1 byte each, then convert to base64 to reduce size, then convert to base64url
+// compress each matchup into 1 byte each, then compress using lz-string to reduce size
 // first byte stored is the size of the grid
 // 1 byte per matchup - maybe we can compress even further to 3 bits per matchup?
 export function encodeMatchupGrid(grid: CellState[][]): string {
@@ -58,15 +63,15 @@ export function encodeMatchupGrid(grid: CellState[][]): string {
     binaryString += String.fromCharCode(byte);
   }
 
-  const base64 = btoa(binaryString);
-
-  return base64ToUrlSafe(base64);
+  return compressToEncodedURIComponent(binaryString);
 }
 
-// decodes an encoded (base64url) matchup grid, given that the first byte is the size of the grid
+// decodes an encoded (lz-string) matchup grid, given that the first byte is the size of the grid
 export function decodeMatchupGrid(encoded: string): CellState[][] {
-  const base64 = urlSafeToBase64(encoded); // base64url -> base64
-  const binaryString = atob(base64); // base64 -> byte string
+  const binaryString = decompressFromEncodedURIComponent(encoded); // base64 -> byte string
+  if (!binaryString) {
+    throw new Error("Couldn't decode grid correctly!");
+  }
 
   const size = binaryString.charCodeAt(0);
 
