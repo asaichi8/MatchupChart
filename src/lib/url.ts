@@ -68,7 +68,7 @@ export function encodeMatchupGrid(grid: CellState[][]): string {
 
 // decodes an encoded (lz-string) matchup grid, given that the first byte is the size of the grid
 export function decodeMatchupGrid(encoded: string): CellState[][] {
-  const binaryString = decompressFromEncodedURIComponent(encoded); // base64 -> byte string
+  const binaryString = decompressFromEncodedURIComponent(encoded);
   if (!binaryString) {
     throw new Error("Couldn't decode grid correctly!");
   }
