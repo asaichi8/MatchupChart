@@ -2,7 +2,7 @@
   import type { Character, CellState } from "./lib/matchup";
   import Cell from "./Cell.svelte";
   import { encodeMatchupGrid, decodeMatchupGrid } from "./lib/url";
-  import { onMount } from 'svelte';
+  import { onMount } from "svelte";
 
   let {
     characters,
@@ -31,7 +31,9 @@
   }
 
   function isDefaultGrid(): boolean {
-    return JSON.stringify(grid) === JSON.stringify(createGrid(shouldNullDittos));
+    return (
+      JSON.stringify(grid) === JSON.stringify(createGrid(shouldNullDittos))
+    );
   }
 
   /*function loadGridFromLocalStorage(): CellState[][] {
@@ -62,7 +64,8 @@
     //localStorage.setItem(STORED_GRID_KEY, JSON.stringify(grid)); // save grid to localStorage on change
   });
 
-  onMount(() => { // https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event
+  onMount(() => {
+    // https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event
     loadGridFromHash();
     window.addEventListener("hashchange", loadGridFromHash);
   });
@@ -70,8 +73,7 @@
   function loadGridFromHash() {
     const encodedGrid = window.location.hash.slice(1);
 
-    if (encodedGrid)
-    {
+    if (encodedGrid) {
       loadGridFromUrl(encodedGrid);
     }
   }
@@ -93,8 +95,7 @@
   }
 
   function saveGridToUrl() {
-    if (isDefaultGrid())
-    {
+    if (isDefaultGrid()) {
       window.location.hash = "";
       return;
     }
@@ -112,7 +113,7 @@
       ) {
         grid = decodedGrid;
       }
-    } catch(e) {
+    } catch (e) {
       // TODO: popup?
       console.error("Failed to load grid from URL:", e);
     }
@@ -160,7 +161,7 @@
       </div>
     {/each}
   </div>
-  
+
   <button
     class="size-[25px] shrink-0"
     onclick={saveGridToUrl}

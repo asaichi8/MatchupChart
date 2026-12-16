@@ -6,7 +6,7 @@ function base64ToUrlSafe(base64: string): string {
 
 function urlSafeToBase64(urlSafe: string): string {
   let base64 = urlSafe.replace(/-/g, "+").replace(/_/g, "/");
-  
+
   while (base64.length % 4 !== 0) {
     base64 += "=";
   }
