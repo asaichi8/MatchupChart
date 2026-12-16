@@ -137,12 +137,4 @@
       </div>
     {/each}
   </div>
-
-  <button
-    class="size-[25px] shrink-0"
-    onclick={saveGridToUrl}
-    title="Share grid"
-  >
-    Share
-  </button>
 </div>
