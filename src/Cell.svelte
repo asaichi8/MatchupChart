@@ -2,14 +2,22 @@
   import { MATCHUP_MIN, MATCHUP_MAX } from "./lib/matchup";
   import type { CellState } from "./lib/matchup";
 
-  let { value, onChange, title } = $props();
+  let {
+    value,
+    onChange,
+    title,
+  }: {
+    value: CellState;
+    onChange: (newValue: CellState) => void;
+    title: string;
+  } = $props();
 
   const LEVEL_IMAGES = import.meta.glob("./assets/levels/*.png", {
     eager: true,
     import: "default",
   });
 
-  function NumToImage(i: CellState): string {
+  function numToImage(i: CellState): string {
     let file = "";
 
     if (i === null) {
@@ -53,7 +61,7 @@
   {title}
 >
   <img
-    src={NumToImage(value)}
+    src={numToImage(value)}
     alt={value === null ? "Mirror" : value.toString()}
   />
 </button>

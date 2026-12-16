@@ -1,6 +1,6 @@
 <script lang="ts">
   import Grid from "./Grid.svelte";
-  import { SSBM_CHARACTERS } from "./lib/SSBM";
+  import { SSBM_CHARACTERS } from "./lib/ssbm";
 </script>
 
 <div class="flex flex-col gap-2">
