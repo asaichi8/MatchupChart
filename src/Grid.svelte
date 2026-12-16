@@ -2,6 +2,7 @@
   import type { Character, CellState } from "./lib/matchup";
   import Cell from "./Cell.svelte";
   import { encodeMatchupGrid, decodeMatchupGrid } from "./lib/url";
+  import { onMount } from 'svelte';
 
   let {
     characters,
@@ -76,14 +77,7 @@
     window.location.hash = encodeMatchupGrid(grid);
   }
 
-  function loadGridFromUrl() {
-    const encodedGrid = window.location.hash.slice(1);
-
-    if (!encodedGrid)
-    {
-      return;
-    }
-
+  function loadGridFromUrl(encodedGrid: string) {
     try {
       const decodedGrid = decodeMatchupGrid(encodedGrid);
 
