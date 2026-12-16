@@ -14,7 +14,7 @@
     shouldMirror: boolean;
   } = $props();
 
-  const STORED_GRID_KEY = "matchup-grid";
+  //const STORED_GRID_KEY = "matchup-grid";
 
   function createGrid(shouldNullDittos: boolean): CellState[][] {
     let grid = Array.from({ length: characters.length }, () =>
@@ -30,7 +30,7 @@
     return grid;
   }
 
-  function loadGridFromLocalStorage(): CellState[][] {
+  /*function loadGridFromLocalStorage(): CellState[][] {
     const storedGrid = localStorage.getItem(STORED_GRID_KEY);
 
     if (storedGrid) {
@@ -48,13 +48,13 @@
     }
 
     return createGrid(shouldNullDittos);
-  }
+  }*/
 
-  let grid = $state(loadGridFromLocalStorage());
+  //let grid = $state(loadGridFromLocalStorage());
+  let grid = $state(createGrid(shouldNullDittos));
 
-  // save grid to localStorage on change
   $effect(() => {
-    localStorage.setItem(STORED_GRID_KEY, JSON.stringify(grid));
+    //localStorage.setItem(STORED_GRID_KEY, JSON.stringify(grid)); // save grid to localStorage on change
   });
 
   onMount(() => {
