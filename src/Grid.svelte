@@ -30,6 +30,10 @@
     return grid;
   }
 
+  function isDefaultGrid(): boolean {
+    return JSON.stringify(grid) === JSON.stringify(createGrid(shouldNullDittos));
+  }
+
   /*function loadGridFromLocalStorage(): CellState[][] {
     const storedGrid = localStorage.getItem(STORED_GRID_KEY);
 
@@ -54,6 +58,7 @@
   let grid = $state(createGrid(shouldNullDittos));
 
   $effect(() => {
+    saveGridToUrl();
     //localStorage.setItem(STORED_GRID_KEY, JSON.stringify(grid)); // save grid to localStorage on change
   });
 
@@ -83,6 +88,12 @@
   }
 
   function saveGridToUrl() {
+    if (isDefaultGrid())
+    {
+      window.location.hash = "";
+      return;
+    }
+
     window.location.hash = encodeMatchupGrid(grid);
   }
 
