@@ -5,7 +5,13 @@ function base64ToUrlSafe(base64: string): string {
 }
 
 function urlSafeToBase64(urlSafe: string): string {
-  return urlSafe.replace(/-/g, "+").replace(/_/g, "/");
+  let base64 = urlSafe.replace(/-/g, "+").replace(/_/g, "/");
+  
+  while (base64.length % 4 !== 0) {
+    base64 += "=";
+  }
+
+  return base64;
 }
 
 export function encodeMatchupGrid(grid: CellState[][]): string {
