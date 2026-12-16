@@ -62,14 +62,19 @@
     //localStorage.setItem(STORED_GRID_KEY, JSON.stringify(grid)); // save grid to localStorage on change
   });
 
-  onMount(() => {
+  onMount(() => { // https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event
+    loadGridFromHash();
+    window.addEventListener("hashchange", loadGridFromHash);
+  });
+
+  function loadGridFromHash() {
     const encodedGrid = window.location.hash.slice(1);
 
     if (encodedGrid)
     {
       loadGridFromUrl(encodedGrid);
     }
-  })
+  }
 
   function updateCell(row: number, col: number, newValue: CellState) {
     if (newValue === null) {
