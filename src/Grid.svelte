@@ -57,6 +57,15 @@
     localStorage.setItem(STORED_GRID_KEY, JSON.stringify(grid));
   });
 
+  onMount(() => {
+    const encodedGrid = window.location.hash.slice(1);
+
+    if (encodedGrid)
+    {
+      loadGridFromUrl(encodedGrid);
+    }
+  })
+
   function updateCell(row: number, col: number, newValue: CellState) {
     if (newValue === null) {
       return;
