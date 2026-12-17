@@ -87,6 +87,8 @@
     // https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event
     loadGridFromHash();
     window.addEventListener("hashchange", loadGridFromHash);
+
+    return () => window.removeEventListener("hashchange", loadGridFromHash);
   });
 </script>
 
