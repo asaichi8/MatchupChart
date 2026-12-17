@@ -49,7 +49,7 @@
 </script>
 
 <button
-  class="flex size-[25px] items-center justify-center"
+  class="flex size-[25px] items-center justify-center border-r border-b border-neutral-300 bg-neutral-200"
   onclick={increase}
   oncontextmenu={(e) => {
     e.preventDefault();

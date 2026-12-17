@@ -92,18 +92,20 @@
   });
 </script>
 
-<div class="overflow-auto">
-  <div class="w-max">
+<div class="max-w-full overflow-auto">
+  <div class="w-max border-t border-l border-neutral-300">
     <div class="flex">
       <button
-        class="size-[25px] shrink-0"
+        class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200"
         onclick={resetGrid}
         title="Reset grid"
       >
         ↺
       </button>
       {#each characters as character}
-        <div class="size-[25px] shrink-0">
+        <div
+          class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200"
+        >
           <img
             src={character.icon}
             alt={character.name}
@@ -115,7 +117,9 @@
 
     {#each characters as rowCharacter, row}
       <div class="flex">
-        <div class="size-[25px] shrink-0">
+        <div
+          class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200"
+        >
           <img
             src={rowCharacter.icon}
             alt={rowCharacter.name}
