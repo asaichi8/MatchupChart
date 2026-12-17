@@ -49,6 +49,7 @@
   }
 
   function saveGridToUrl() {
+    // empty url if the grid is unchanged
     if (isDefaultGrid()) {
       window.location.hash = "";
       return;
@@ -78,9 +79,10 @@
   }
 
   $effect(() => {
-    saveGridToUrl();
+    saveGridToUrl(); // change url every time grid is affected
   });
 
+  // load grid directly from URL on page load
   onMount(() => {
     // https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event
     loadGridFromHash();
