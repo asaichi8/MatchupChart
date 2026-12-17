@@ -93,10 +93,12 @@
 </script>
 
 <div class="max-w-full overflow-auto">
-  <div class="w-max border-t border-l border-neutral-300">
+  <div
+    class="w-max border-t border-l border-neutral-300 dark:border-neutral-500"
+  >
     <div class="flex">
       <button
-        class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200"
+        class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200 dark:border-neutral-500 dark:bg-neutral-700 dark:text-neutral-100"
         onclick={resetGrid}
         title="Reset grid"
       >
@@ -104,7 +106,7 @@
       </button>
       {#each characters as character}
         <div
-          class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200"
+          class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200 dark:border-neutral-500 dark:bg-neutral-700"
         >
           <img
             src={character.icon}
@@ -118,7 +120,7 @@
     {#each characters as rowCharacter, row}
       <div class="flex">
         <div
-          class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200"
+          class="size-[25px] shrink-0 border-r border-b border-neutral-300 bg-neutral-200 dark:border-neutral-500 dark:bg-neutral-700"
         >
           <img
             src={rowCharacter.icon}
